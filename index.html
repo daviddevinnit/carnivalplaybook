@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lagos Event Campaign Playbook — Template v1.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F9F8F6;
+  --surface: #FFFFFF;
+  --border: #E8E4DC;
+  --border-strong: #D0C9BB;
+  --accent: #1A1A1A;
+  --accent2: #C8A84B;
+  --text: #1A1A1A;
+  --text-muted: #7A7468;
+  --text-faint: #B0AA9E;
+  --tag-social-bg: #EEF2FF; --tag-social: #3B4FBF;
+  --tag-ads-bg: #FFF4E6; --tag-ads: #B35C00;
+  --tag-brand-bg: #FDF8EC; --tag-brand: #8A6B00;
+  --tag-pr-bg: #F0FAF5; --tag-pr: #1A6B4A;
+  --tag-ops-bg: #FFF0F0; --tag-ops: #B02020;
+  --tag-collab-bg: #F4F0FF; --tag-collab: #5B3DB0;
+  --font: 'Inter', system-ui, sans-serif;
+  --mono: 'Space Mono', monospace;
+  --r: 6px;
+  --rlg: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+
+/* HERO */
+.hero {
+  padding: 80px 32px 64px;
+  border-bottom: 1px solid var(--border);
+  max-width: 900px;
+  margin: 0 auto;
+}
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 24px;
+}
+.hero-title {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 300;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.hero-title strong { font-weight: 600; }
+.hero-desc {
+  font-size: 15px;
+  color: var(--text-muted);
+  max-width: 560px;
+  line-height: 1.75;
+  margin-bottom: 40px;
+}
+.hero-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 99px;
+  color: var(--text-muted);
+  background: var(--surface);
+}
+
+/* NAV */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(249,248,246,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 32px;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav a {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  text-decoration: none;
+  padding: 14px 16px;
+  white-space: nowrap;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+.nav a:hover { color: var(--text); border-bottom-color: var(--text); }
+
+/* LAYOUT */
+.container { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+.section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+.section:last-of-type { border-bottom: none; }
+
+.s-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 10px;
+}
+.s-title {
+  font-size: clamp(24px, 3.5vw, 36px);
+  font-weight: 300;
+  letter-spacing: -0.8px;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.s-title strong { font-weight: 600; }
+.s-desc { font-size: 14px; color: var(--text-muted); max-width: 560px; margin-bottom: 44px; line-height: 1.75; }
+
+/* CARDS */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--rlg); padding: 24px; }
+.card-accent { border-left: 3px solid var(--accent2); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+
+/* PRINCIPLE BLOCKS */
+.principle {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  margin-bottom: 12px;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.principle-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  padding-top: 2px;
+}
+.principle-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.principle-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+.principle-items { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+.principle-item { font-size: 13px; color: var(--text-muted); display: flex; gap: 8px; align-items: flex-start; }
+.principle-item::before { content: '—'; color: var(--accent2); flex-shrink: 0; font-weight: 600; }
+
+/* PHASE TIMELINE */
+.phase-track { padding-left: 28px; position: relative; }
+.phase-track::before { content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 1px; background: var(--border); }
+.phase { position: relative; margin-bottom: 40px; }
+.phase::before { content: ''; position: absolute; left: -24px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--accent2); }
+.phase-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+.phase-name { font-size: 15px; font-weight: 600; }
+.phase-date { font-family: var(--mono); font-size: 10px; color: var(--text-faint); letter-spacing: 1px; }
+.phase-goal { font-size: 13px; color: var(--text-muted); font-style: italic; margin-bottom: 14px; }
+.task-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.task-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+.task-list li .tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+.tag-social { background: var(--tag-social-bg); color: var(--tag-social); }
+.tag-ads { background: var(--tag-ads-bg); color: var(--tag-ads); }
+.tag-brand { background: var(--tag-brand-bg); color: var(--tag-brand); }
+.tag-pr { background: var(--tag-pr-bg); color: var(--tag-pr); }
+.tag-ops { background: var(--tag-ops-bg); color: var(--tag-ops); }
+.tag-collab { background: var(--tag-collab-bg); color: var(--tag-collab); }
+
+/* TABLE */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--rlg); }
+table { width: 100%; border-collapse: collapse; min-width: 640px; }
+th { font-family: var(--mono); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-faint); padding: 10px 14px; text-align: left; background: var(--bg); border-bottom: 1px solid var(--border); }
+td { padding: 12px 14px; font-size: 13px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-muted); line-height: 1.5; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg); }
+.td-label { color: var(--text); font-weight: 500; }
+.td-mono { font-family: var(--mono); font-size: 12px; color: var(--text); }
+.td-phase { font-family: var(--mono); font-size: 10px; color: var(--text-faint); }
+
+/* BUDGET */
+.budget-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--border); gap: 16px; flex-wrap: wrap; }
+.budget-row:last-child { border-bottom: none; }
+.budget-label { font-size: 13px; font-weight: 500; }
+.budget-sub { font-size: 12px; color: var(--text-faint); margin-top: 2px; }
+.budget-amount { font-family: var(--mono); font-size: 13px; color: var(--text); white-space: nowrap; flex-shrink: 0; }
+.budget-total { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; background: var(--text); border-radius: var(--rlg); margin-top: 20px; gap: 16px; flex-wrap: wrap; }
+.budget-total .lbl { font-size: 13px; font-weight: 500; color: #fff; }
+.budget-total .sub { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 3px; }
+.budget-total .amt { font-family: var(--mono); font-size: 20px; color: var(--accent2); white-space: nowrap; }
+
+/* CONTENT CALENDAR */
+.cal-week { margin-bottom: 36px; }
+.cal-week-header { font-family: var(--mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-faint); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.cal-posts { display: flex; flex-direction: column; gap: 8px; }
+.cal-post { display: grid; grid-template-columns: 72px 64px 1fr 80px; gap: 12px; align-items: start; padding: 10px 12px; background: var(--surface); border-radius: var(--r); border: 1px solid var(--border); font-size: 13px; border-left: 2px solid var(--border-strong); }
+.cal-post.reel { border-left-color: #3B4FBF; }
+.cal-post.story { border-left-color: #B35C00; }
+.cal-post.static { border-left-color: var(--accent2); }
+.cal-post.tweet { border-left-color: #1A6B4A; }
+.cal-post.carousel { border-left-color: #5B3DB0; }
+.cal-day { color: var(--text-faint); font-size: 11px; padding-top: 1px; font-family: var(--mono); }
+.cal-type { font-family: var(--mono); font-size: 9px; padding: 2px 6px; border-radius: 3px; background: var(--bg); color: var(--text-faint); border: 1px solid var(--border); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; height: fit-content; }
+.cal-caption strong { display: block; color: var(--text); font-weight: 500; margin-bottom: 2px; font-size: 13px; }
+.cal-caption span { color: var(--text-faint); font-size: 11px; line-height: 1.5; }
+.cal-platform { font-family: var(--mono); font-size: 9px; color: var(--text-faint); text-align: right; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* TRACKER */
+.tracker-row { display: grid; grid-template-columns: 200px 1fr auto; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.tracker-label { font-size: 13px; }
+.bar-wrap { height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 99px; background: var(--accent2); }
+.status {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.status-todo { background: var(--bg); color: var(--text-faint); border: 1px solid var(--border); }
+.status-active { background: var(--tag-brand-bg); color: var(--tag-brand); }
+.status-done { background: var(--tag-pr-bg); color: var(--tag-pr); }
+
+/* BILLBOARD CARDS */
+.bb-card { padding: 20px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); }
+.bb-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.bb-loc { font-family: var(--mono); font-size: 10px; color: var(--accent2); margin-bottom: 6px; letter-spacing: 0.5px; text-transform: uppercase; }
+.bb-spec { font-size: 12px; color: var(--text-faint); margin-bottom: 12px; line-height: 1.55; }
+.bb-cost { font-family: var(--mono); font-size: 15px; color: var(--text); font-weight: 700; }
+.bb-duration { font-size: 11px; color: var(--text-faint); margin-top: 3px; }
+
+/* STAT */
+.stat { text-align: center; padding: 20px 12px; }
+.stat .n { font-family: var(--mono); font-size: 22px; font-weight: 700; display: block; margin-bottom: 4px; }
+.stat .u { font-size: 11px; color: var(--text-faint); }
+
+/* REVENUE BOX */
+.rev-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--rlg); padding: 24px; margin-top: 16px; }
+.rev-box-title { font-size: 12px; font-weight: 600; color: #1A6B4A; margin-bottom: 16px; font-family: var(--mono); letter-spacing: 1px; text-transform: uppercase; }
+
+/* DIVIDER */
+.rule { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* FOOTNOTE */
+.footnote { font-size: 11px; color: var(--text-faint); font-family: var(--mono); }
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .hero { padding: 60px 20px 48px; }
+  .container { padding: 0 20px; }
+  .nav { padding: 0 20px; }
+  .cal-post { grid-template-columns: 1fr; }
+  .cal-day, .cal-platform { display: none; }
+  .tracker-row { grid-template-columns: 1fr auto; }
+  .tracker-row .bar-wrap { display: none; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .budget-total { flex-direction: column; gap: 8px; }
+}
+@media(max-width:480px){
+  .hero-title { font-size: 28px; }
+  .s-title { font-size: 22px; }
+}
+
+/* FOOTER */
+footer { padding: 48px 32px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+footer .wordmark { font-weight: 600; font-size: 13px; }
+footer .meta { font-family: var(--mono); font-size: 10px; color: var(--text-faint); letter-spacing: 1px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<!-- PRE-LAUNCH NOTICE -->
+<div style="background:var(--accent2);padding:10px 32px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span style="width:8px;height:8px;border-radius:50%;background:#1A1A1A;display:inline-block;animation:pulse 1.8s infinite;flex-shrink:0;"></span>
+    <span style="font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#1A1A1A;font-weight:700;">Pre-launch active — Phase 1 begins now</span>
+  </div>
+  <span style="font-family:var(--mono);font-size:10px;color:rgba(26,26,26,0.6);letter-spacing:1px;text-transform:uppercase;">Replace all [brackets] with your event details</span>
+</div>
+<style>@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}</style>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-eyebrow">Lagos · Large-Scale Event Playbook</div>
+  <h1 class="hero-title">Event Campaign<br><strong>Playbook</strong></h1>
+  <p class="hero-desc">A complete pre-launch and post-event brand and marketing system for large-scale cultural events in Lagos. A blank, reusable framework built on best practices across strategy, content, paid media, out-of-home, and operations. Fill in your event details wherever you see <strong>[brackets]</strong>.</p>
+  <div class="hero-pills">
+    <span class="pill">12-week campaign</span>
+    <span class="pill">6 phases</span>
+    <span class="pill">Pre-launch ready</span>
+    <span class="pill">Reusable template</span>
+    <span class="pill">Lagos context</span>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#strategy">Strategy</a>
+  <a href="#phases">Phases</a>
+  <a href="#calendar">Content</a>
+  <a href="#ads">Ads</a>
+  <a href="#billboard">OOH</a>
+  <a href="#budget">Budget</a>
+  <a href="#tracker">Tracker</a>
+  <a href="#post">Post-Event</a>
+</nav>
+
+
+<!-- 01 STRATEGY -->
+<section class="section" id="strategy">
+  <div class="container">
+    <div class="s-eyebrow">01 — Strategic Foundation</div>
+    <h2 class="s-title">Core <strong>Launch Principles</strong></h2>
+    <p class="s-desc">Every successful event campaign is built on a small set of principles that govern every decision — from the first teaser post to the final countdown ad. These are non-negotiable.</p>
+
+    <div class="principle">
+      <div class="principle-num">01</div>
+      <div>
+        <div class="principle-title">Sell the identity, not the ticket</div>
+        <div class="principle-desc">People don't buy access to events — they buy belonging. Every piece of content, every ad, every post should make the audience feel that attending is an expression of who they are. The ticket is just the mechanism.</div>
+        <div class="principle-items">
+          <div class="principle-item">Lead with cultural identity and community, not logistics or lineups.</div>
+          <div class="principle-item">Your event's core message should be a feeling — say it in one sentence and repeat it everywhere.</div>
+          <div class="principle-item">Build the world before you open the gates. Make people live in it before they buy in.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="principle-num">02</div>
+      <div>
+        <div class="principle-title">Borrow credibility before you build it</div>
+        <div class="principle-desc">New events have no social proof. The fastest way to close that gap is to attach your brand to people and institutions that already have it. The audience trusts them first, and that trust transfers.</div>
+        <div class="principle-items">
+          <div class="principle-item">Secure 3–5 Lagos micro-influencers (50k–200k) before launch. Brief them on the mystery phase — no context, just "something is coming."</div>
+          <div class="principle-item">Partner with one established Lagos brand or media company as a co-presenter. Their logo on your creative does the heavy lifting.</div>
+          <div class="principle-item">Announce a recognisable headliner or name as early as commercially possible. One known name unlocks everything else.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="principle-num">03</div>
+      <div>
+        <div class="principle-title">Remove every friction point between desire and purchase</div>
+        <div class="principle-desc">When someone is ready to buy, the path to payment must be instant, clear, and trusted. Every extra tap, redirect, or moment of confusion kills conversions.</div>
+        <div class="principle-items">
+          <div class="principle-item">One landing page. One primary CTA. No decision fatigue.</div>
+          <div class="principle-item">Accept Paystack, Flutterwave, and bank transfer as a minimum. Add USSD for broader reach.</div>
+          <div class="principle-item">Issue a branded digital ticket immediately on purchase — something shareable and worth posting. The ticket is a marketing asset.</div>
+          <div class="principle-item">Free shuttle from 2–3 Lagos hubs removes the logistics objection before it's raised.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="principle-num">04</div>
+      <div>
+        <div class="principle-title">The experience starts at purchase, not at the gate</div>
+        <div class="principle-desc">Everything between ticket purchase and event day is an opportunity to deepen commitment, reduce dropout, and generate organic marketing. Use it.</div>
+        <div class="principle-items">
+          <div class="principle-item">Build a private WhatsApp/Telegram broadcast for ticket holders. Drop sneak peeks and exclusive reveals there first.</div>
+          <div class="principle-item">Send a weekly countdown email — not promotional, but editorial. Make them feel like insiders.</div>
+          <div class="principle-item">Create a TikTok challenge or cultural moment they can participate in before the event. Participation is commitment.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="principle-num">05</div>
+      <div>
+        <div class="principle-title">Use scarcity honestly — and urgently</div>
+        <div class="principle-desc">Lagos audiences are savvy. Manufactured scarcity backfires. Real scarcity — real numbers, real tiers selling out — is more powerful than any marketing message.</div>
+        <div class="principle-items">
+          <div class="principle-item">Release tickets in tiers. Tier 1 (Early Bird) is priced to sell fast and create visible momentum.</div>
+          <div class="principle-item">Post real ticket counter screenshots to Stories. "XX tickets sold this week" builds authentic urgency.</div>
+          <div class="principle-item">Send a "Last Chance" email sequence 10, 7, 3, and 1 day before the deadline — not before the event.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="principle">
+      <div class="principle-num">06</div>
+      <div>
+        <div class="principle-title">Show your receipts — remove doubt before it forms</div>
+        <div class="principle-desc">Nigerian audiences have been burned by events that didn't happen. Pre-empt scepticism with visible evidence of execution at every stage of the campaign.</div>
+        <div class="principle-items">
+          <div class="principle-item">Share venue walk-throughs, stage build photos, production logistics on Stories from Week 6 onwards.</div>
+          <div class="principle-item">Publish a clear, visible refund or postponement policy on the ticketing page.</div>
+          <div class="principle-item">Every artist or performer announcement should include a contract confirmation signal — not just a name.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- 02 PHASES -->
+<section class="section" id="phases">
+  <div class="container">
+    <div class="s-eyebrow">02 — Campaign Architecture</div>
+    <h2 class="s-title">The <strong>6-Phase Launch</strong></h2>
+    <p class="s-desc">A 12-week campaign structured into six phases. Each phase has a single dominant goal and a specific emotional register. Do not compress or skip phases — each one builds the next.</p>
+
+    <div class="grid-4" style="margin-bottom:48px;">
+      <div class="card stat"><span class="n">Wk 1–2</span><span class="u">Seed curiosity</span></div>
+      <div class="card stat"><span class="n">Wk 3–4</span><span class="u">Brand reveal</span></div>
+      <div class="card stat"><span class="n">Wk 5–7</span><span class="u">Build the world</span></div>
+      <div class="card stat"><span class="n">Wk 8–9</span><span class="u">Ticket launch</span></div>
+      <div class="card stat"><span class="n">Wk 10–11</span><span class="u">Pressure</span></div>
+      <div class="card stat"><span class="n">Wk 12</span><span class="u">Final push</span></div>
+    </div>
+
+    <div class="phase-track">
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-name">Phase 1 — Seed the Curiosity</div>
+          <div class="phase-date">Weeks 1–2 · Pre-launch</div>
+        </div>
+        <div class="phase-goal">Goal: Build awareness before the brand is revealed. Create intrigue and get people speculating.</div>
+        <ul class="task-list">
+          <li><span class="tag tag-brand">Brand</span>Drop abstract, unbranded visuals — cultural motifs, colour palette, atmospheric imagery. No logo. No event name yet.</li>
+          <li><span class="tag tag-social">Social</span>Post 2–3 times per week using mystery as the hook. "Something is coming to [area]. [Month] [Year]." Nothing more.</li>
+          <li><span class="tag tag-collab">Collab</span>Brief 5 micro-influencers to post "Did you see this?" reactions — no context, no brand name. Organic speculation is the goal.</li>
+          <li><span class="tag tag-pr">PR</span>Leak a single-sentence tip to one lifestyle/culture journalist. Let them write the mystery angle. No press kit yet.</li>
+          <li><span class="tag tag-ops">Ops</span>Secure landing page domain and set up email capture only — "Be the first to know." No event details on the page.</li>
+          <li><span class="tag tag-brand">Brand</span>Complete full brand system internally: logo, colour palette, typography, costume/art direction. Must be fully approved before Phase 2.</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-name">Phase 2 — The Brand Reveal</div>
+          <div class="phase-date">Weeks 3–4 · Reveal</div>
+        </div>
+        <div class="phase-goal">Goal: Announce the event's name, identity, and date with maximum earned attention in 48 hours.</div>
+        <ul class="task-list">
+          <li><span class="tag tag-brand">Brand</span>Official brand reveal post — event name, date, logo, location. Cinematic. Pin to top of all profiles.</li>
+          <li><span class="tag tag-social">Social</span>60-second brand film drops simultaneously on TikTok and Instagram Reels. This is your most important creative asset.</li>
+          <li><span class="tag tag-ads">Ads</span>Launch first paid campaign — brand film as creative. Objective: Video Views. Broad Lagos demographic targeting.</li>
+          <li><span class="tag tag-collab">Collab</span>3–5 mid-tier influencers (200k–1M) post reactions within 24 hours of reveal. Pre-brief them in Week 3.</li>
+          <li><span class="tag tag-pr">PR</span>Full press kit distributed to target media: lifestyle publications, radio, key blogs. Target 3 editorial placements in this window.</li>
+          <li><span class="tag tag-ops">Ops</span>Open early-bird waitlist ticketing — available for 48 hours only. Hard deadline. Genuine scarcity.</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-name">Phase 3 — Build the World</div>
+          <div class="phase-date">Weeks 5–7 · Nurture</div>
+        </div>
+        <div class="phase-goal">Goal: Make the audience live in the event's world before they attend. Sell the vibe, the community, the experience.</div>
+        <ul class="task-list">
+          <li><span class="tag tag-social">Social</span>Post 3–4x per week: performer spotlights, vendor profiles, location previews, theme/culture content.</li>
+          <li><span class="tag tag-social">Social</span>"What to wear" / style inspiration series. Drives organic saves and shares — the highest-value engagement signals.</li>
+          <li><span class="tag tag-collab">Collab</span>First headline act or major performer reveal in Week 5. Second reveal in Week 7. Each is a standalone campaign moment — build up to each one.</li>
+          <li><span class="tag tag-ads">Ads</span>Begin retargeting campaign — pixel-fire anyone who visited the landing page. Use social proof creative: testimonials, community energy.</li>
+          <li><span class="tag tag-pr">PR</span>Pitch radio partnerships for mentions, live reads, and ideally a broadcast deal for event day coverage.</li>
+          <li><span class="tag tag-brand">Brand</span>Launch a TikTok moment, sound, or challenge mechanic rooted in the event's cultural territory. Community participation builds commitment.</li>
+          <li><span class="tag tag-ops">Ops</span>Send first email to waitlist — performer reveals, ticket tier breakdown, what to expect. Warm them up before the ticket page opens.</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-name">Phase 4 — Ticket Launch</div>
+          <div class="phase-date">Weeks 8–9 · Convert</div>
+        </div>
+        <div class="phase-goal">Goal: Convert built desire into transactions. Stack urgency. Use real scarcity signals.</div>
+        <ul class="task-list">
+          <li><span class="tag tag-ops">Ops</span>Official ticket sale opens. Launch VIP/Premium tier first to anchor price perception. GA second. Every tier has a hard capacity.</li>
+          <li><span class="tag tag-ads">Ads</span>Switch primary ad objective to Conversions. Install and verify Pixel on checkout page. Triple daily ad budget from Phase 3.</li>
+          <li><span class="tag tag-social">Social</span>Post "tickets are moving" content — real screenshots of ticket counter. Do this every 3 days minimum. Authentic urgency outperforms manufactured urgency.</li>
+          <li><span class="tag tag-collab">Collab</span>A recognisable face (influencer, celebrity, or brand partner) posts their ticket purchase on camera. 2 posts minimum across Story and grid.</li>
+          <li><span class="tag tag-pr">PR</span>Second press wave — pitch "the ticket to have in [Month]" angle to weekend lifestyle sections and entertainment desks.</li>
+          <li><span class="tag tag-social">Social</span>"Tag who you're coming with" post — drives comment engagement and reaches secondary audiences algorithmically.</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-name">Phase 5 — Pressure Campaign</div>
+          <div class="phase-date">Weeks 10–11 · Urgency</div>
+        </div>
+        <div class="phase-goal">Goal: Convert the hesitant. Make not going feel worse than going.</div>
+        <ul class="task-list">
+          <li><span class="tag tag-ads">Ads</span>Deploy "Only X tickets remaining" countdown ads. Dynamic creatives updated with real availability numbers weekly.</li>
+          <li><span class="tag tag-social">Social</span>Testimonial cascade: early buyer quotes, outfit reveals from the community, excitement posts. Social proof saturates the feed.</li>
+          <li><span class="tag tag-ads">Ads</span>Run lookalike campaigns (1% LLA) based on Pixel purchase data. Your best new audience looks exactly like people who already bought.</li>
+          <li><span class="tag tag-ops">Ops</span>Deploy 3-email "last chance" sequence — Day 1: reminder. Day 3: social proof. Day 5: hard deadline. No exceptions on timing.</li>
+          <li><span class="tag tag-brand">Brand</span>Drop a surprise act or additional reveal. Deliver it without build-up — just the announcement. Let the name do the work.</li>
+          <li><span class="tag tag-social">Social</span>Billboards are up — post "spotted in Lagos" content for each OOH placement. Invite fans to photograph and tag. Free UGC campaign.</li>
+        </ul>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-name">Phase 6 — The Final Push</div>
+          <div class="phase-date">Week 12 · Sell Out</div>
+        </div>
+        <div class="phase-goal">Goal: Sell every remaining ticket. Then make the city feel like it has already moved on without those who didn't.</div>
+        <ul class="task-list">
+          <li><span class="tag tag-ads">Ads</span>Maximum daily spend across all platforms. Retarget every warm touchpoint — cart abandoners, page visitors, video viewers, email openers.</li>
+          <li><span class="tag tag-social">Social</span>Daily countdown posts from Day 7 to Day 1. Each day is a standalone piece of content. Escalating energy, escalating urgency.</li>
+          <li><span class="tag tag-ops">Ops</span>Send final logistics email to all ticket holders: gates, times, shuttle info, what to bring, what to expect. Remove all friction from attendance.</li>
+          <li><span class="tag tag-pr">PR</span>Live radio spots in the final 5 days — DJ shoutouts, presenter mentions, "see you there" energy. Radio reaches mass Lagos regardless of social media.</li>
+          <li><span class="tag tag-collab">Collab</span>All partners and influencers go into full hype mode — Stories, countdowns, outfit reveals. Coordinate timing so the feeds feel synchronized.</li>
+          <li><span class="tag tag-brand">Brand</span>All physical production locked: wristbands, programmes, branded cups, signage, wayfinding. Brand consistency at the event = premium experience on camera.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- 03 CONTENT CALENDAR -->
+<section class="section" id="calendar">
+  <div class="container">
+    <div class="s-eyebrow">03 — Content Calendar</div>
+    <h2 class="s-title">Pre-Event <strong>Content Plan</strong></h2>
+    <p class="s-desc">A minimum of 4 posts per week across platforms. This calendar maps format, platform, and content direction by phase. Adapt copy to your event's voice and specific dates.</p>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px;">
+      <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-faint);font-family:var(--mono);"><span style="width:8px;height:8px;border-radius:2px;background:#3B4FBF;"></span> Reel/Video</span>
+      <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-faint);font-family:var(--mono);"><span style="width:8px;height:8px;border-radius:2px;background:#B35C00;"></span> Story</span>
+      <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-faint);font-family:var(--mono);"><span style="width:8px;height:8px;border-radius:2px;background:var(--accent2);"></span> Static</span>
+      <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-faint);font-family:var(--mono);"><span style="width:8px;height:8px;border-radius:2px;background:#1A6B4A;"></span> Twitter/X</span>
+      <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-faint);font-family:var(--mono);"><span style="width:8px;height:8px;border-radius:2px;background:#5B3DB0;"></span> Carousel</span>
+    </div>
+
+    <div class="cal-week">
+      <div class="cal-week-header">Weeks 1–2 · Phase 1 — Seed the Curiosity</div>
+      <div class="cal-posts">
+        <div class="cal-post static">
+          <div class="cal-day">Day 1 (Mon)</div>
+          <div class="cal-type">Static</div>
+          <div class="cal-caption"><strong>"Something is coming to [Location]. [Month] [Year]."</strong><span>Abstract visual. No logo. No event name. Just the atmosphere and the tease.</span></div>
+          <div class="cal-platform">IG · FB</div>
+        </div>
+        <div class="cal-post reel">
+          <div class="cal-day">Day 3 (Wed)</div>
+          <div class="cal-type">Reel</div>
+          <div class="cal-caption"><strong>Atmospheric 15-second clip. Relevant cultural imagery. No text. End with a "?" on screen.</strong><span>Choose trending audio. No narration. Pure vibe. The mystery is the point.</span></div>
+          <div class="cal-platform">IG · TikTok</div>
+        </div>
+        <div class="cal-post story">
+          <div class="cal-day">Day 5 (Fri)</div>
+          <div class="cal-type">Story</div>
+          <div class="cal-caption"><strong>Countdown sticker with "Something drops in X days." Email capture link in bio.</strong><span>Poll: "Are you ready for something big in Lagos?" Yes / Tell me more.</span></div>
+          <div class="cal-platform">IG Stories</div>
+        </div>
+        <div class="cal-post tweet">
+          <div class="cal-day">Day 8 (Mon)</div>
+          <div class="cal-type">Tweet</div>
+          <div class="cal-caption"><strong>"Lagos is getting its biggest cultural moment of the year. [Month]. [Location]. That's all."</strong><span>Short. Declarative. Don't respond to questions yet. Let speculation run.</span></div>
+          <div class="cal-platform">Twitter/X</div>
+        </div>
+        <div class="cal-post reel">
+          <div class="cal-day">Day 12 (Fri)</div>
+          <div class="cal-type">Reel</div>
+          <div class="cal-caption"><strong>"Lagos, are you ready?" — fast-cut cultural teaser. Energy-first, reveal-free.</strong><span>Still no event name. Only hint at the location/area in caption.</span></div>
+          <div class="cal-platform">TikTok · IG</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cal-week">
+      <div class="cal-week-header">Weeks 3–4 · Phase 2 — The Brand Reveal</div>
+      <div class="cal-posts">
+        <div class="cal-post static">
+          <div class="cal-day">Day 15 (Mon)</div>
+          <div class="cal-type">Static</div>
+          <div class="cal-caption"><strong>BRAND REVEAL — Event name, logo, date, location. Full brand identity. Pin to top of all profiles.</strong><span>This post must be cinematic and share-worthy in isolation. It is the event's first impression.</span></div>
+          <div class="cal-platform">All platforms</div>
+        </div>
+        <div class="cal-post reel">
+          <div class="cal-day">Day 15 (Mon)</div>
+          <div class="cal-type">Reel</div>
+          <div class="cal-caption"><strong>60-second brand film — cultural energy, pride, the event's world. Cinematic production quality.</strong><span>This is the single most important creative piece in the campaign. Commission it properly.</span></div>
+          <div class="cal-platform">IG · TikTok · YouTube</div>
+        </div>
+        <div class="cal-post carousel">
+          <div class="cal-day">Day 17 (Wed)</div>
+          <div class="cal-type">Carousel</div>
+          <div class="cal-caption"><strong>"What is [Event Name]?" — 6-slide explainer carousel.</strong><span>Slide 1: The event. Slide 2: Location. Slide 3: The experience. Slides 4–5: Performers TBC. Slide 6: Get tickets.</span></div>
+          <div class="cal-platform">IG</div>
+        </div>
+        <div class="cal-post story">
+          <div class="cal-day">Day 18 (Thu)</div>
+          <div class="cal-type">Story</div>
+          <div class="cal-caption"><strong>Early Bird ticket link — 48 hours only. Countdown timer sticker. Direct payment link.</strong><span>"Prices go up Friday midnight. Don't sleep." Clear CTA. No friction.</span></div>
+          <div class="cal-platform">IG Stories · WhatsApp</div>
+        </div>
+        <div class="cal-post reel">
+          <div class="cal-day">Day 22 (Mon)</div>
+          <div class="cal-type">Reel</div>
+          <div class="cal-caption"><strong>Influencer reaction compilation — authentic responses to the reveal announcement.</strong><span>UGC-style. Real people, real reactions. Social proof from the moment of launch.</span></div>
+          <div class="cal-platform">IG · TikTok</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cal-week">
+      <div class="cal-week-header">Weeks 5–7 · Phase 3 — Build the World</div>
+      <div class="cal-posts">
+        <div class="cal-post static">
+          <div class="cal-day">Wk 5 Mon</div>
+          <div class="cal-type">Static</div>
+          <div class="cal-caption"><strong>HEADLINER 1 REVEAL — Artist/act name + visual. "Performing live at [Event]."</strong><span>Template-consistent graphic. Designed to save and share. Boost immediately as paid post.</span></div>
+          <div class="cal-platform">IG · FB · Twitter</div>
+        </div>
+        <div class="cal-post reel">
+          <div class="cal-day">Wk 5 Wed</div>
+          <div class="cal-type">Reel</div>
+          <div class="cal-caption"><strong>"What to wear" — style inspiration reel. Costume, fashion, aesthetic direction for attendees.</strong><span>Use trending audio. Link to mood board. Drives saves — the highest-value engagement signal.</span></div>
+          <div class="cal-platform">TikTok · IG</div>
+        </div>
+        <div class="cal-post carousel">
+          <div class="cal-day">Wk 6 Mon</div>
+          <div class="cal-type">Carousel</div>
+          <div class="cal-caption"><strong>"Meet the Vendors" — Food, art, fashion vendors featured across 6 slides.</strong><span>Humanises the event. Vendors share to their own audiences — free organic reach.</span></div>
+          <div class="cal-platform">IG</div>
+        </div>
+        <div class="cal-post reel">
+          <div class="cal-day">Wk 6 Thu</div>
+          <div class="cal-type">Reel</div>
+          <div class="cal-caption"><strong>Behind-the-scenes: venue walk, production build, planning footage. Raw and real.</strong><span>"We are building something for Lagos." Authenticity at this stage reduces buyer scepticism.</span></div>
+          <div class="cal-platform">TikTok · IG</div>
+        </div>
+        <div class="cal-post static">
+          <div class="cal-day">Wk 7 Mon</div>
+          <div class="cal-type">Static</div>
+          <div class="cal-caption"><strong>HEADLINER 2 REVEAL — Same visual template as first reveal. Consistency builds brand recognition.</strong><span>"The lineup is building." Tease one more to come.</span></div>
+          <div class="cal-platform">All platforms</div>
+        </div>
+        <div class="cal-post tweet">
+          <div class="cal-day">Wk 7 Thu</div>
+          <div class="cal-type">Tweet</div>
+          <div class="cal-caption"><strong>"Which Lagos neighbourhood is showing up the hardest in [Month]? Retweet if it's yours."</strong><span>Community activation. Broadens organic reach. Tells you where your audience lives — useful for OOH targeting.</span></div>
+          <div class="cal-platform">Twitter/X</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cal-week">
+      <div class="cal-week-header">Weeks 8–9 · Phase 4 — Ticket Launch</div>
+      <div class="cal-posts">
+        <div class="cal-post static">
+          <div class="cal-day">Wk 8 Mon</div>
+          <div class="cal-type">Static</div>
+          <div class="cal-caption"><strong>"TICKETS ARE LIVE." — Pricing tiers, link, direct CTA. Bold. Zero ambiguity.</strong><span>No fluff. No copy padding. Just the event name, price, and the link.</span></div>
+          <div class="cal-platform">All platforms</div>
+        </div>
+        <div class="cal-post story">
+          <div class="cal-day">Wk 8 Tue</div>
+          <div class="cal-type">Story</div>
+          <div class="cal-caption"><strong>Ticket counter: "XX tickets sold in 24 hours." Real screenshot. Real numbers.</strong><span>Repeat every 3 days with updated numbers. Authentic urgency compounds over time.</span></div>
+          <div class="cal-platform">IG Stories</div>
+        </div>
+        <div class="cal-post reel">
+          <div class="cal-day">Wk 8 Fri</div>
+          <div class="cal-type">Reel</div>
+          <div class="cal-caption"><strong>Influencer buys their ticket on camera. Genuine reaction. "I'm going — are you?"</strong><span>UGC authenticity outperforms polished ads at the conversion stage. Real excitement is the ad.</span></div>
+          <div class="cal-platform">IG · TikTok</div>
+        </div>
+        <div class="cal-post carousel">
+          <div class="cal-day">Wk 9 Mon</div>
+          <div class="cal-type">Carousel</div>
+          <div class="cal-caption"><strong>"VIP vs General Admission — what's the difference?" Full tier breakdown.</strong><span>Justify premium price. Show what VIP gets in detail. Move hesitant GAs to upgrade.</span></div>
+          <div class="cal-platform">IG</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cal-week">
+      <div class="cal-week-header">Weeks 10–12 · Phases 5 & 6 — Pressure + Final Push</div>
+      <div class="cal-posts">
+        <div class="cal-post reel">
+          <div class="cal-day">Wk 10 Mon</div>
+          <div class="cal-type">Reel</div>
+          <div class="cal-caption"><strong>"Only [X] tickets remaining." Real countdown number on screen. Maximum urgency.</strong><span>Update this number weekly. If selling well, show the real figures — they're the most convincing creative.</span></div>
+          <div class="cal-platform">All platforms</div>
+        </div>
+        <div class="cal-post static">
+          <div class="cal-day">Wk 11 Mon</div>
+          <div class="cal-type">Static</div>
+          <div class="cal-caption"><strong>SURPRISE ACT REVEAL — Third or bonus performer. No build-up. Just the name. Let it land.</strong><span>This is your conversion bomb. Drop it without warning for maximum impact.</span></div>
+          <div class="cal-platform">All platforms</div>
+        </div>
+        <div class="cal-post story">
+          <div class="cal-day">Wk 11 Fri</div>
+          <div class="cal-type">Story</div>
+          <div class="cal-caption"><strong>"Spotted in Lagos" — photo of live billboard/OOH placement. Tag fans to find it.</strong><span>Earns UGC as fans photograph your boards. Physical presence builds credibility online.</span></div>
+          <div class="cal-platform">IG Stories</div>
+        </div>
+        <div class="cal-post reel">
+          <div class="cal-day">Wk 12 Daily</div>
+          <div class="cal-type">Reel</div>
+          <div class="cal-caption"><strong>Daily countdown Reels from Day 7 to Day 1. Escalating energy. Same template, different content.</strong><span>Minimum one Reel per day. Stories running every few hours. The feed should feel like a rocket launching.</span></div>
+          <div class="cal-platform">All platforms</div>
+        </div>
+        <div class="cal-post static">
+          <div class="cal-day">Event Day</div>
+          <div class="cal-type">Live</div>
+          <div class="cal-caption"><strong>Dedicated content team on-site. Minimum 4 Stories/hour. 2 Reels produced day-of. 1 IG/TikTok live.</strong><span>The event day is a FOMO machine for next year. Every post is a marketing asset for 2026.</span></div>
+          <div class="cal-platform">IG Live · TikTok Live</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- 04 ADS PLAYBOOK -->
+<section class="section" id="ads">
+  <div class="container">
+    <div class="s-eyebrow">04 — Paid Media</div>
+    <h2 class="s-title">Facebook &amp; Instagram <strong>Ads Playbook</strong></h2>
+    <p class="s-desc">A full-funnel paid strategy built for the Lagos market. Three audience tiers. Three campaign objectives. One outcome: maximum ticket sales at minimum cost-per-acquisition.</p>
+
+    <div class="grid-3" style="margin-bottom:44px;">
+      <div class="card">
+        <div class="s-eyebrow" style="margin-bottom:8px;">Top of Funnel</div>
+        <div style="font-size:15px;font-weight:600;margin-bottom:8px;">Awareness</div>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.65;">Brand film, reveal videos, artist announcement posts. Objective: Video Views or Reach. Budget allocation: 30% of total ad spend.</p>
+      </div>
+      <div class="card card-accent">
+        <div class="s-eyebrow" style="margin-bottom:8px;">Mid Funnel</div>
+        <div style="font-size:15px;font-weight:600;margin-bottom:8px;">Consideration</div>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.65;">Carousel features, performer spotlights, social proof, testimonials. Objective: Traffic or Engagement. Budget allocation: 30% of total ad spend.</p>
+      </div>
+      <div class="card">
+        <div class="s-eyebrow" style="margin-bottom:8px;">Bottom of Funnel</div>
+        <div style="font-size:15px;font-weight:600;margin-bottom:8px;">Conversion</div>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.65;">Direct ticket CTAs, scarcity ads, retargeting sequences. Objective: Purchase Conversions. Budget allocation: 40% of total ad spend.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:15px;font-weight:600;margin-bottom:16px;">Ad Sequence — Full Campaign</h3>
+    <div class="table-wrap" style="margin-bottom:44px;">
+      <table>
+        <thead>
+          <tr><th>Phase</th><th>Campaign Name</th><th>Format</th><th>Audience</th><th>Objective</th><th>Duration</th><th>Est. Spend</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="td-phase">Phase 1</td><td class="td-label">The Mystery</td><td>Static / 15s video</td><td>Lagos 18–35, broad</td><td>Reach / Awareness</td><td>2 weeks</td><td class="td-mono">₦80,000</td></tr>
+          <tr><td class="td-phase">Phase 2</td><td class="td-label">Brand Reveal Film</td><td>60s video</td><td>Lagos 18–40, music + festivals + culture</td><td>Video Views</td><td>2 weeks</td><td class="td-mono">₦120,000</td></tr>
+          <tr><td class="td-phase">Phase 2</td><td class="td-label">Early Bird Push</td><td>Static + CTA</td><td>Video viewers (30s+ watched) — retarget</td><td>Traffic to ticket page</td><td>1 week</td><td class="td-mono">₦60,000</td></tr>
+          <tr><td class="td-phase">Phase 3</td><td class="td-label">Headliner Drop 1</td><td>Static + carousel</td><td>Music fans, Lagos, 20–40</td><td>Engagement + traffic</td><td>1 week</td><td class="td-mono">₦80,000</td></tr>
+          <tr><td class="td-phase">Phase 3</td><td class="td-label">Style &amp; Vibe Builder</td><td>Carousel — style inspo</td><td>Target audience demographic (fashion/lifestyle)</td><td>Saves + engagement</td><td>2 weeks</td><td class="td-mono">₦60,000</td></tr>
+          <tr><td class="td-phase">Phase 3</td><td class="td-label">Headliner Drop 2</td><td>Static + short video</td><td>Music fans + page engagers</td><td>Engagement + traffic</td><td>1 week</td><td class="td-mono">₦80,000</td></tr>
+          <tr><td class="td-phase">Phase 4</td><td class="td-label">Tickets Are Live</td><td>Static + 30s video</td><td>Warm audience — page fans + engagers (90d)</td><td>Conversions</td><td>2 weeks</td><td class="td-mono">₦200,000</td></tr>
+          <tr><td class="td-phase">Phase 4</td><td class="td-label">Lookalike Expansion</td><td>30s video</td><td>1% LLA of pixel purchasers</td><td>Conversions</td><td>2 weeks</td><td class="td-mono">₦150,000</td></tr>
+          <tr><td class="td-phase">Phase 5</td><td class="td-label">Scarcity Countdown</td><td>Static — real ticket counter</td><td>Landing page visitors who did not purchase</td><td>Conversions</td><td>10 days</td><td class="td-mono">₦180,000</td></tr>
+          <tr><td class="td-phase">Phase 5</td><td class="td-label">Surprise Act Drop</td><td>Static + short video</td><td>All warm audiences combined</td><td>Traffic + conversions</td><td>5 days</td><td class="td-mono">₦120,000</td></tr>
+          <tr><td class="td-phase">Phase 6</td><td class="td-label">Final 7 Days</td><td>Countdown video</td><td>All retargeting + LLA</td><td>Conversions — max budget</td><td>7 days</td><td class="td-mono">₦300,000</td></tr>
+          <tr><td class="td-phase">Phase 6</td><td class="td-label">Last Chance</td><td>Static — hard CTA</td><td>All non-converted warm traffic</td><td>Conversions</td><td>3 days</td><td class="td-mono">₦150,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="font-size:13px;font-weight:600;margin-bottom:14px;">Audience Targeting Stack</div>
+        <ul class="task-list">
+          <li><span class="tag tag-ops">Cold</span>Lagos State, 18–40, any interest. Volume play for awareness phases.</li>
+          <li><span class="tag tag-ops">Interest</span>Stack: Music genre + Festivals + Nightlife + Fashion — Lagos-located only.</li>
+          <li><span class="tag tag-social">Warm</span>IG page engagers (90 days) + video viewers who watched 75%+.</li>
+          <li><span class="tag tag-social">Retarget</span>Landing page visitors who didn't purchase (pixel-fired). Highest intent audience.</li>
+          <li><span class="tag tag-ads">LLA 1%</span>Lookalike of customer email list or pixel purchasers. Best new cold audience available.</li>
+          <li><span class="tag tag-ads">Abandon</span>People who clicked "buy" but did not complete checkout. High-priority retarget.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div style="font-size:13px;font-weight:600;margin-bottom:14px;">Creative Rules — Non-Negotiable</div>
+        <ul class="task-list">
+          <li><span class="tag tag-brand">Hook</span>First 3 seconds must create a pattern interrupt. No slow intros. No logo first. Energy first.</li>
+          <li><span class="tag tag-brand">Text</span>Always subtitle video ads — 60% of Facebook/IG traffic watches muted.</li>
+          <li><span class="tag tag-brand">Format</span>9:16 for Stories and Reels. 1:1 for feed. 16:9 for YouTube. Always produce all three.</li>
+          <li><span class="tag tag-brand">Test</span>Minimum 2 creative variants per ad set. Kill the loser in 72 hours. Never guess.</li>
+          <li><span class="tag tag-brand">Scale</span>Never change a winning creative. If it works, scale budget — not the creative.</li>
+          <li><span class="tag tag-brand">CTA</span>A/B test: "Get Tickets Now" vs "Book Now" vs "Secure Your Spot." Test all three early.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footnote" style="margin-top:16px;padding:14px;border:1px solid var(--border);border-radius:var(--r);">
+      Total estimated paid media spend across 12-week campaign: <strong>₦1,580,000</strong> · Adjust per actual event scale and ticket volume target. Cost-per-ticket benchmark for Lagos events: ₦800–₦2,500 depending on audience temperature and ticket price.
+    </div>
+  </div>
+</section>
+
+
+<!-- 05 BILLBOARD -->
+<section class="section" id="billboard">
+  <div class="container">
+    <div class="s-eyebrow">05 — Out-of-Home Advertising</div>
+    <h2 class="s-title">Billboard &amp; <strong>OOH Strategy</strong></h2>
+    <p class="s-desc">Lagos OOH advertising builds the kind of legitimacy and mass credibility that digital alone cannot. These placements are benchmarked against current Lagos outdoor advertising market rates.</p>
+
+    <div class="grid-2" style="margin-bottom:32px;">
+      <div class="bb-card">
+        <div class="bb-title">Event Location Strip — Primary Billboard</div>
+        <div class="bb-loc">On/near venue · Maximum credibility</div>
+        <div class="bb-spec">Static or LED billboard directly on or adjacent to the event venue. The single most important OOH placement — anchors the event's physical presence in Lagos.</div>
+        <div class="bb-cost">₦600,000 – ₦1,200,000</div>
+        <div class="bb-duration">4–6 weeks · Book first before other placements</div>
+      </div>
+      <div class="bb-card">
+        <div class="bb-title">Third Mainland Bridge</div>
+        <div class="bb-loc">Lagos gateway · Mass reach</div>
+        <div class="bb-spec">Large-format structure visible to 500k+ daily commuters. The highest single-impression placement in Lagos. Both sides where available. Non-negotiable for city-wide reach.</div>
+        <div class="bb-cost">₦1,500,000 – ₦2,500,000</div>
+        <div class="bb-duration">4 weeks · Source via major OOH vendors</div>
+      </div>
+      <div class="bb-card">
+        <div class="bb-title">Lekki–Epe Expressway</div>
+        <div class="bb-loc">Lekki / Chevron / Sangotedo</div>
+        <div class="bb-spec">Dual placement targeting the high-density Lekki corridor — consistently the core demographic for Lagos cultural events. Consider two boards for frequency.</div>
+        <div class="bb-cost">₦400,000 – ₦700,000</div>
+        <div class="bb-duration">4 weeks · per board</div>
+      </div>
+      <div class="bb-card">
+        <div class="bb-title">Ikoyi — Awolowo Road / Bourdillon</div>
+        <div class="bb-loc">Ikoyi · Premium residential</div>
+        <div class="bb-spec">Targets high-income Lagos residents who justify and anchor VIP ticket pricing. Presence here communicates premium positioning that influences perception across all tiers.</div>
+        <div class="bb-cost">₦500,000 – ₦900,000</div>
+        <div class="bb-duration">3–4 weeks</div>
+      </div>
+      <div class="bb-card">
+        <div class="bb-title">Ikeja / Allen Avenue</div>
+        <div class="bb-loc">Mainland Lagos · Mass market</div>
+        <div class="bb-spec">Broadens reach to the mainland demographic. Drives general admission volume from a wider Lagos audience that may not follow the event on social media.</div>
+        <div class="bb-cost">₦250,000 – ₦450,000</div>
+        <div class="bb-duration">3 weeks</div>
+      </div>
+      <div class="bb-card">
+        <div class="bb-title">Digital OOH Mockup Posts</div>
+        <div class="bb-loc">Social media · Zero additional cost</div>
+        <div class="bb-spec">Create styled "spotted in Lagos" billboard mockups for digital use — coordinated with physical placement drops. Drives organic engagement and earns UGC as fans find and photograph real boards.</div>
+        <div class="bb-cost">₦0 — design time only</div>
+        <div class="bb-duration">Rolling — tied to physical placements</div>
+      </div>
+    </div>
+
+    <div class="card card-accent">
+      <div style="font-size:13px;font-weight:600;margin-bottom:14px;">OOH Design Rules</div>
+      <div class="grid-2">
+        <ul class="task-list">
+          <li><span class="tag tag-brand">Copy</span>Maximum 7 words on any billboard. Zero exceptions. Every extra word reduces readability at speed.</li>
+          <li><span class="tag tag-brand">Legibility</span>Event name, date, and logo must be readable from a moving vehicle at 60 km/h. Test this before production.</li>
+          <li><span class="tag tag-brand">Contrast</span>High-contrast execution only. Dark background + light text, or vice versa. Low contrast boards are invisible on Lagos roads.</li>
+        </ul>
+        <ul class="task-list">
+          <li><span class="tag tag-ops">QR</span>Only include QR codes on static, close-proximity placements — not on high-speed roads or elevated boards.</li>
+          <li><span class="tag tag-ops">URL</span>Short, custom URL in large type on every board (e.g. eventname.ng). No long URLs. No generic platforms.</li>
+          <li><span class="tag tag-ops">Timing</span>Boards must go up minimum 3 weeks before event. 4 weeks is ideal for frequency to compound.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 06 BUDGET -->
+<section class="section" id="budget">
+  <div class="container">
+    <div class="s-eyebrow">06 — Financial Planning</div>
+    <h2 class="s-title">Total Event <strong>Budget Breakdown</strong></h2>
+    <p class="s-desc">A realistic estimate for a mid-to-large Lagos cultural event. Ranges reflect variance in venue, talent level, and event scale. Adjust line items to match your actual scope.</p>
+
+    <div class="grid-2">
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <div style="font-size:12px;font-weight:600;color:var(--text-faint);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);font-family:var(--mono);letter-spacing:1px;text-transform:uppercase;">Production & Venue</div>
+          <div class="budget-row"><div><div class="budget-label">Venue rental (3 days)</div><div class="budget-sub">Eko Atlantic, Landmark, Ocean View, or equivalent</div></div><div class="budget-amount">₦2M – ₦5M</div></div>
+          <div class="budget-row"><div><div class="budget-label">Stage, sound & lighting</div><div class="budget-sub">Professional staging, PA system, monitors, lighting rig</div></div><div class="budget-amount">₦3M – ₦6M</div></div>
+          <div class="budget-row"><div><div class="budget-label">Generator & power supply</div><div class="budget-sub">Industrial capacity. Always budget double what you expect.</div></div><div class="budget-amount">₦800k – ₦1.5M</div></div>
+          <div class="budget-row"><div><div class="budget-label">Licensed security</div><div class="budget-sub">Private security + Lagos State crowd management coordination</div></div><div class="budget-amount">₦500k – ₦1.2M</div></div>
+          <div class="budget-row"><div><div class="budget-label">Sanitation & waste</div><div class="budget-sub">Mobile toilets, waste management, site cleaning</div></div><div class="budget-amount">₦300k – ₦600k</div></div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:12px;font-weight:600;color:var(--text-faint);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);font-family:var(--mono);letter-spacing:1px;text-transform:uppercase;">Talent & Entertainment</div>
+          <div class="budget-row"><div><div class="budget-label">Headline act (A-tier)</div><div class="budget-sub">1M+ stream artist, strong Lagos fan base</div></div><div class="budget-amount">₦3M – ₦8M</div></div>
+          <div class="budget-row"><div><div class="budget-label">Headline act (mid-tier)</div><div class="budget-sub">Buzzing artist, proven live performance</div></div><div class="budget-amount">₦1.5M – ₦3M</div></div>
+          <div class="budget-row"><div><div class="budget-label">Supporting acts (3–5)</div><div class="budget-sub">Rising talent, genre diversity, strong online presence</div></div><div class="budget-amount">₦500k – ₦1.5M</div></div>
+          <div class="budget-row"><div><div class="budget-label">DJ lineup (2–3 DJs)</div><div class="budget-sub">Opening, mid-event, and closing DJ sets</div></div><div class="budget-amount">₦300k – ₦700k</div></div>
+          <div class="budget-row"><div><div class="budget-label">Cultural/carnival performers</div><div class="budget-sub">Costumed dancers, cultural acts, visual entertainment</div></div><div class="budget-amount">₦400k – ₦800k</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <div style="font-size:12px;font-weight:600;color:var(--text-faint);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);font-family:var(--mono);letter-spacing:1px;text-transform:uppercase;">Marketing & Brand</div>
+          <div class="budget-row"><div><div class="budget-label">Facebook / Instagram ads</div><div class="budget-sub">Full 12-week campaign (all phases, all objectives)</div></div><div class="budget-amount">₦1,580,000</div></div>
+          <div class="budget-row"><div><div class="budget-label">Billboard / OOH (3 sites)</div><div class="budget-sub">Location strip, Lekki, Ikoyi — 4 weeks each</div></div><div class="budget-amount">₦1.5M – ₦2.8M</div></div>
+          <div class="budget-row"><div><div class="budget-label">Influencer partnerships</div><div class="budget-sub">Mix of gifted and paid. Micro (5) + mid-tier (2) minimum</div></div><div class="budget-amount">₦400k – ₦800k</div></div>
+          <div class="budget-row"><div><div class="budget-label">Content production</div><div class="budget-sub">Brand film, photography, Reels, design asset library</div></div><div class="budget-amount">₦600k – ₦1.2M</div></div>
+          <div class="budget-row"><div><div class="budget-label">PR & media placements</div><div class="budget-sub">Press releases, radio spots, editorial features</div></div><div class="budget-amount">₦300k – ₦600k</div></div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:12px;font-weight:600;color:var(--text-faint);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);font-family:var(--mono);letter-spacing:1px;text-transform:uppercase;">Operations & Logistics</div>
+          <div class="budget-row"><div><div class="budget-label">Ticketing platform fees</div><div class="budget-sub">Paystack / Flutterwave / Tix processing — typically 2–4% of revenue</div></div><div class="budget-amount">Variable</div></div>
+          <div class="budget-row"><div><div class="budget-label">Branding & physical signage</div><div class="budget-sub">Wristbands, banners, posters, programmes, wayfinding</div></div><div class="budget-amount">₦300k – ₦600k</div></div>
+          <div class="budget-row"><div><div class="budget-label">Shuttle service (2–3 hubs)</div><div class="budget-sub">Branded transport from key Lagos pickup points</div></div><div class="budget-amount">₦200k – ₦400k</div></div>
+          <div class="budget-row"><div><div class="budget-label">Government permits</div><div class="budget-sub">Lagos State event permit, LASAA, LASTMA coordination</div></div><div class="budget-amount">₦150k – ₦350k</div></div>
+          <div class="budget-row"><div><div class="budget-label">Contingency (12–15%)</div><div class="budget-sub">Non-negotiable. Every event has surprises. Budget for them.</div></div><div class="budget-amount">₦1.5M+</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="budget-total">
+      <div>
+        <div class="lbl">Conservative total budget range</div>
+        <div class="sub">Mid-scale · 1,500–5,000 attendees · 1 to 3-day event</div>
+      </div>
+      <div class="amt">₦18M – ₦40M</div>
+    </div>
+
+    <div class="rev-box">
+      <div class="rev-box-title">Revenue model — break-even benchmark</div>
+      <div class="grid-3">
+        <div class="stat"><span class="n" style="color:#1A6B4A;">2,000</span><span class="u">GA @ ₦10k = ₦20M</span></div>
+        <div class="stat"><span class="n" style="color:#1A6B4A;">300</span><span class="u">VIP @ ₦30k = ₦9M</span></div>
+        <div class="stat"><span class="n" style="color:#1A6B4A;">₦8M+</span><span class="u">Sponsors + partners</span></div>
+      </div>
+      <div class="footnote" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);color:#1A6B4A;">Projected gross revenue: ₦37M+ · Profitable at 60% ticket sales with minimum one confirmed sponsor.</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- 07 TRACKER -->
+<section class="section" id="tracker">
+  <div class="container">
+    <div class="s-eyebrow">07 — Execution Tracker</div>
+    <h2 class="s-title">Campaign <strong>Status Board</strong></h2>
+    <p class="s-desc">Every workstream, every milestone. Update weekly. Share with your team and partners. Nothing moves until it's on this board.</p>
+
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border);">Brand & Creative</div>
+        <div class="tracker-row"><div class="tracker-label">Brand guidelines document</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+        <div class="tracker-row"><div class="tracker-label">Logo & visual identity</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+        <div class="tracker-row"><div class="tracker-label">Brand film commissioned</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+        <div class="tracker-row"><div class="tracker-label">Social templates (20 assets)</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+        <div class="tracker-row" style="border-bottom:none;"><div class="tracker-label">Billboard artwork finalised</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border);">Digital Marketing</div>
+        <div class="tracker-row"><div class="tracker-label">Landing page live</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+        <div class="tracker-row"><div class="tracker-label">Meta Pixel installed</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+        <div class="tracker-row"><div class="tracker-label">Phase 1 ads live</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+        <div class="tracker-row"><div class="tracker-label">Email sequence built</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+        <div class="tracker-row" style="border-bottom:none;"><div class="tracker-label">Influencer briefs sent</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:13px;font-weight:600;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border);">Production & Ops</div>
+        <div class="tracker-row"><div class="tracker-label">Venue secured</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+        <div class="tracker-row"><div class="tracker-label">Headline act 1 signed</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+        <div class="tracker-row"><div class="tracker-label">Ticketing platform setup</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+        <div class="tracker-row"><div class="tracker-label">Government permits filed</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+        <div class="tracker-row" style="border-bottom:none;"><div class="tracker-label">OOH placements booked</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:13px;font-weight:600;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border);">Partnerships & PR</div>
+        <div class="tracker-row"><div class="tracker-label">Sponsor deck prepared</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+        <div class="tracker-row"><div class="tracker-label">Lead sponsor confirmed</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+        <div class="tracker-row"><div class="tracker-label">Media partners locked</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+        <div class="tracker-row"><div class="tracker-label">Radio deal signed</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+        <div class="tracker-row" style="border-bottom:none;"><div class="tracker-label">Press release #1 distributed</div><div class="bar-wrap"><div class="bar-fill" style="width:0%"></div></div><div class="status status-todo">To Do</div></div>
+      </div>
+    </div>
+
+    <div class="card card-accent" style="margin-top:16px;">
+      <div style="font-size:12px;font-weight:600;margin-bottom:14px;font-family:var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);">Weekly KPIs to Track</div>
+      <div class="grid-4">
+        <div class="stat" style="padding:12px 8px;"><span class="n" style="font-size:16px;">CPR</span><span class="u">Cost per RSVP / lead</span></div>
+        <div class="stat" style="padding:12px 8px;"><span class="n" style="font-size:16px;">CPA</span><span class="u">Cost per ticket purchase</span></div>
+        <div class="stat" style="padding:12px 8px;"><span class="n" style="font-size:16px;">ROAS</span><span class="u">Return on ad spend</span></div>
+        <div class="stat" style="padding:12px 8px;"><span class="n" style="font-size:16px;">CTR</span><span class="u">Click-through rate · target 2%+</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 08 POST-EVENT -->
+<section class="section" id="post">
+  <div class="container">
+    <div class="s-eyebrow">08 — Post-Event Playbook</div>
+    <h2 class="s-title">After the <strong>Event</strong></h2>
+    <p class="s-desc">The event ends. The brand lives on. Here's how to convert a single event into a growing cultural institution — and start selling next year before this one leaves people's memory.</p>
+
+    <div class="grid-2">
+      <div>
+        <div class="phase" style="margin-bottom:32px;">
+          <div class="phase-header"><div class="phase-name">Hours 0–24 — Same day / next morning</div></div>
+          <ul class="task-list">
+            <li><span class="tag tag-social">Social</span>"Thank you [City]" post — cinematic recap clip, same quality as the brand film. No less.</li>
+            <li><span class="tag tag-social">Social</span>Top 10 moments highlight reel — quick-cut, trending audio, shareable without context.</li>
+            <li><span class="tag tag-ops">Ops</span>Post-event email to all ticket holders: "You were part of something." Include photo gallery link and share prompt.</li>
+            <li><span class="tag tag-brand">Brand</span>Reshare attendee content on Stories. Celebrate them publicly. They are your marketing now.</li>
+          </ul>
+        </div>
+
+        <div class="phase" style="margin-bottom:32px;">
+          <div class="phase-header"><div class="phase-name">Week 1 — Days 2–7</div></div>
+          <ul class="task-list">
+            <li><span class="tag tag-social">Social</span>Extended highlight film (3–5 minutes). Cinematic quality. This is your legacy asset and next year's awareness ad.</li>
+            <li><span class="tag tag-pr">PR</span>Post-event press release with real numbers: attendance, social reach, media mentions, headline quotes.</li>
+            <li><span class="tag tag-collab">Collab</span>Collect, archive, and reshare attendee UGC using the official event hashtag. Build the public record.</li>
+            <li><span class="tag tag-ads">Ads</span>Run "You missed it" retargeting to non-attendees — FOMO capitalisation while the event is still culturally live.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="phase" style="margin-bottom:32px;">
+          <div class="phase-header"><div class="phase-name">Weeks 2–4 — Consolidation</div></div>
+          <ul class="task-list">
+            <li><span class="tag tag-ops">Ops</span>Internal debrief: what worked, what broke, what cost too much. Document everything with receipts. This becomes the brief for next year.</li>
+            <li><span class="tag tag-brand">Brand</span>Publish "[Event Name] — By the Numbers." Attendance, social reach, ticket revenue, media coverage. Own the narrative publicly.</li>
+            <li><span class="tag tag-collab">Collab</span>Send thank-you packages to key partners, sponsors, and headliners. Relationships are next year's budget.</li>
+            <li><span class="tag tag-ops">Ops</span>Launch "[Event Name] 2026 — Interest List" while hype is still live. Price access at ₦0 to maximise early capture volume.</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <div class="phase-header"><div class="phase-name">Months 1–3 — Legacy Building</div></div>
+          <ul class="task-list">
+            <li><span class="tag tag-social">Social</span>Monthly throwback post. Keep the event in cultural conversation year-round. Consistency = brand equity.</li>
+            <li><span class="tag tag-pr">PR</span>Submit for Lagos or Nigerian cultural/event awards or recognition lists. Third-party validation compounds credibility.</li>
+            <li><span class="tag tag-ads">Ads</span>Run a low-budget always-on awareness campaign (₦30–50k/month). Brand presence year-round = pricing power next year.</li>
+            <li><span class="tag tag-brand">Brand</span>Begin 2026 brand evolution. What grows? What gets refined? This is now an IP. Treat it accordingly.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <div class="card" style="padding:36px;text-align:center;border-style:dashed;">
+      <div class="s-eyebrow" style="margin-bottom:12px;display:block;">The Closing Principle</div>
+      <p style="font-size:20px;font-weight:300;letter-spacing:-0.5px;line-height:1.45;max-width:560px;margin:0 auto 16px;">The goal is not a great event.<br><strong>The goal is an institution.</strong></p>
+      <p style="font-size:13px;color:var(--text-muted);max-width:480px;margin:0 auto;line-height:1.75;">Every decision in this playbook serves one outcome: building a Lagos event brand that people cannot imagine the cultural calendar without. Executed consistently, each year gets bigger and cheaper to market — and more valuable to every partner in the room.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<footer>
+  <div class="wordmark">Lagos Event Campaign Playbook</div>
+  <div class="meta">Template v1.0 · Reusable · Confidential</div>
+</footer>
+
+</body>
+</html>
